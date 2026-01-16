@@ -34,8 +34,29 @@ def init_demo_data(db: Session) -> None:
 
         a = Answer(
             question_id=q.id,
-            text="Это демо-режим: приложение запущено без .env и использует локальную SQLite. "
-                 "Создайте .env, чтобы подключиться к MySQL.",
+            text="""Это демо-режим, приложение запущено без .env и использует локальную SQLite в целях безопасности. Создайте .env, чтобы подключиться к MySQL по шаблону:
+# --- MySQL ---
+DB_HOST=
+DB_PORT=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
+
+# --- App ---
+APP_SECRET_KEY=
+SESSION_COOKIE_NAME=
+
+COOKIE_SECURE=1
+
+# Media
+MEDIA_DIR=media
+MAX_UPLOAD_MB=15
+
+HF_TOKEN=
+
+# Embeddings
+EMBED_MODEL_ID=google/embeddinggemma-300m
+EMBED_DEVICE=cuda""",
             visual_path=None,
         )
         db.add(a)
