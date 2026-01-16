@@ -1,0 +1,15 @@
+services:
+  kb:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./media:/app/media
+      - ./data:/app/data
+      # если хотите реальную конфигурацию:
+      # - ./.env:/app/.env:ro
+    environment:
+      - DATA_DIR=data
+      - MEDIA_DIR=media
+      - MAX_UPLOAD_MB=15
+    restart: unless-stopped
